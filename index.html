@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Home Page</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="mint.css">
+</head>
+<body class="home-page">
+	<img src="Logo.png" alt="Site Logo" class="site-logo" />
+		<!-- top-left navigation -->
+		<nav class="top-nav">
+			<a href="index.html" class="active">Home</a>
+			<a href="about.html">About</a>
+			<a href="images.html">Images</a>
+			<a href="contact.html">Contact</a>
+			<a href="comments.html">Comments</a>
+		</nav>
+	<div>
+			<nav class="card-nav">
+				<a href="about.html">About</a> |
+				<a href="images.html">Images</a> |
+				<a href="contact.html">Contact</a>
+			</nav>
+				<!-- Home intro in F-pattern layout -->
+				<section class="f-pattern" aria-label="Introduction">
+					<h1 id="line1" data-text="Hello, I'm Edward (Lennox) Wilson"></h1>
+					<div class="f-row">
+						<p id="line2" data-text="Aspiring game developer based in Georgia."></p>
+					</div>
+					<div class="f-row">
+						<p id="line3" data-text="Graduating soon from Piedmont University in Demorest, Georgia."></p>
+					</div>
+					<div class="f-row">
+						<p id="line4" data-text="Earning a double major in Computer Science and Chemistry, with a minor in Mathematics."></p>
+					</div>
+					<div class="f-row">
+						<p id="line5" data-text="For inquiries, please reach out via the Contact page. Have a nice day!"></p>
+					</div>
+					<div class="f-row">
+						<p id="line6" data-text="You can also view my work on the Images page."></p>
+					</div>
+				</section>
+	<!-- Sneak Peek: 1 PNG + 2 MP4s, randomized on each load (inside card) -->
+	<section aria-label="Sneak Peek" style="margin-top:16px;">
+	<h2 id="line7" class="type-target" data-text="Here's a sneak peek" style="font-family:monospace;color:var(--mint);"></h2>
+	<div id="sneak-peek" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:start;"></div>
+	</section>
+</div>
+
+<!-- Typing script: types the lines sequentially and leaves a blinking caret -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+		const lines = [
+		{ el: document.getElementById('line1'), text: document.getElementById('line1').dataset.text || '' },
+		{ el: document.getElementById('line2'), text: document.getElementById('line2').dataset.text || '' },
+		{ el: document.getElementById('line3'), text: document.getElementById('line3').dataset.text || '' },
+		{ el: document.getElementById('line4'), text: document.getElementById('line4').dataset.text || '' },
+			  { el: document.getElementById('line5'), text: document.getElementById('line5').dataset.text || '' },
+			  { el: document.getElementById('line6'), text: document.getElementById('line6').dataset.text || '' },
+			  { el: document.getElementById('line7'), text: document.getElementById('line7').dataset.text || '' }
+	];
+
+	const typingSpeed = 28; // ms per character (faster)
+	const betweenLineDelay = 250; // ms between lines (shorter)
+
+	function typeLine(el, text, cb) {
+		el.classList.add('typed', 'typing');
+		el.textContent = '';
+		let i = 0;
+		const tick = setInterval(() => {
+			el.textContent += text.charAt(i);
+			i++;
+			if (i >= text.length) {
+				clearInterval(tick);
+				el.classList.remove('typing');
+				if (typeof cb === 'function') cb();
+			}
+		}, typingSpeed);
+	}
+
+	let idx = 0;
+	function next() {
+		if (idx >= lines.length) {
+			// leave caret on the last line
+			const lastEl = lines[lines.length - 1].el;
+			lastEl.classList.add('typing');
+			// trigger sneak peek reveal after all text finishes
+			if (window.startSneakPeekReveal) { window.startSneakPeekReveal(); }
+			return;
+		}
+		const { el, text } = lines[idx++];
+		typeLine(el, text, () => setTimeout(next, betweenLineDelay));
+	}
+
+	next();
+});
+(function(){
+	// Sneak peek script kept here to run after DOM is ready
+})();
+</script>
+
+<script>
+(function(){
+	const pngs = [
+		{ src: 'magna.png', alt: 'Magna character still image', caption: 'Magna' },
+		{ src: 'Mic-e.png', alt: 'Mic-e character still image', caption: 'Mic-e' },
+		{ src: 'mushy.png', alt: 'Mushy character still image', caption: 'Mushy' }
+	];
+	const mp4s = [
+		{ src: 'Magna_Idle.mp4', caption: 'Magna Idle' },
+		{ src: 'Mic-e_Idle.mp4', caption: 'Mic-e Idle' },
+		{ src: 'Mushy_Idle.mp4', caption: 'Mushy Idle' },
+		{ src: 'Magna_Run.mp4', caption: 'Magna Run' },
+		{ src: 'Mic-e_Jump.mp4', caption: 'Mic-e Jump' },
+		{ src: 'Mushy_Run.mp4', caption: 'Mushy Run' },
+		{ src: 'Magna_Attack.mp4', caption: 'Magna Attack' },
+		{ src: 'Mic-e_Attack.mp4', caption: 'Mic-e Attack' },
+		{ src: 'Mushy_Attack.mp4', caption: 'Mushy Attack' }
+	];
+
+	function pickRandom(arr, n){
+		const pool = arr.slice();
+		const picks = [];
+		for(let i=0;i<n && pool.length>0;i++){
+			const idx = Math.floor(Math.random()*pool.length);
+			picks.push(pool.splice(idx,1)[0]);
+		}
+		return picks;
+	}
+
+	function renderSneakPeek(){
+		const container = document.getElementById('sneak-peek');
+		if (!container) return;
+		container.innerHTML = '';
+
+		// 1 PNG
+		const [imgPick] = pickRandom(pngs, 1);
+		const figImg = document.createElement('figure');
+		figImg.className = 'video-card';
+		const img = document.createElement('img');
+		img.src = imgPick.src;
+		img.alt = imgPick.alt;
+		img.style.width = '100%';
+		img.style.height = 'auto';
+		img.style.objectFit = 'contain';
+		img.style.aspectRatio = '16/9';
+		const capImg = document.createElement('figcaption');
+		capImg.textContent = imgPick.caption;
+		figImg.appendChild(img);
+		figImg.appendChild(capImg);
+		container.appendChild(figImg);
+
+		// 2 MP4s
+		const vidPicks = pickRandom(mp4s, 2);
+		vidPicks.forEach(v => {
+			const fig = document.createElement('figure');
+			fig.className = 'video-card';
+			const video = document.createElement('video');
+			video.autoplay = true;
+			video.muted = true;
+			video.loop = true;
+			video.playsInline = true;
+			video.style.width = '100%';
+			video.style.borderRadius = '8px';
+			video.style.background = 'transparent';
+			video.style.aspectRatio = '16/9';
+			video.style.objectFit = 'contain';
+			const source = document.createElement('source');
+			source.src = v.src;
+			source.type = 'video/mp4';
+			video.appendChild(source);
+			const fallback = document.createTextNode("Sorry, your browser can’t play the provided video formats.");
+			video.appendChild(fallback);
+			const cap = document.createElement('figcaption');
+			cap.textContent = v.caption;
+			fig.appendChild(video);
+			fig.appendChild(cap);
+			container.appendChild(fig);
+		});
+
+		// Slow sequential reveal: hide figures until media is ready, then reveal one-by-one
+		const figures = Array.from(container.querySelectorAll('figure.video-card'));
+		figures.forEach(f => { f.style.display = 'none'; f.style.opacity = '0'; f.style.transform = 'translateY(8px)'; f.style.transition = 'opacity 700ms ease, transform 700ms ease'; });
+
+		const readyQueue = [];
+		function markReady(f){ readyQueue.push(f); }
+
+		// PNG readiness (with small minimum delay to avoid instant pop from cache)
+		figures.forEach(f => {
+			const imgEl = f.querySelector('img');
+			const vidEl = f.querySelector('video');
+			if (imgEl){
+				const ready = () => markReady(f);
+				if (imgEl.complete){ setTimeout(ready, 300); } else { imgEl.addEventListener('load', ready); imgEl.addEventListener('error', ready); }
+			} else if (vidEl){
+				const ready = () => markReady(f);
+				if (vidEl.readyState >= 2){ ready(); } else { vidEl.addEventListener('loadeddata', ready); vidEl.addEventListener('error', ready); }
+			}
+		});
+
+		function revealSequential(){
+			let i = 0;
+			const step = () => {
+				if (i >= readyQueue.length) return;
+				const f = readyQueue[i++];
+				f.style.display = 'block';
+				requestAnimationFrame(() => { f.style.opacity = '1'; f.style.transform = 'translateY(0)'; });
+				const isImage = !!f.querySelector('img');
+				const delay = isImage ? 900 : 700;
+				setTimeout(step, delay);
+			};
+			step();
+		}
+		// Expose start function so the typing script can trigger it when done
+		window.startSneakPeekReveal = revealSequential;
+	}
+
+	renderSneakPeek();
+})();
+</script>
+
+</body>
+</html>

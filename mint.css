@@ -1,0 +1,334 @@
+:root {
+  --mint: #63dcb0;
+}
+
+/* Page background (lilac -> light orange -> lilac triadic) */
+body {
+  margin: 0;
+  margin-top: 24px;
+  height: 100vh;
+  display: flex;
+  align-items: flex-start; /* anchor all pages to top */
+  justify-content: center;
+  /* Solid lilac background (lighter) */
+  background: #E6DAFF;
+  color: var(--mint);
+  font-family: Consolas, "Courier New", Menlo, Monaco, monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Larger top offset specifically for Images page */
+body.images-page {
+  margin-top: 60px;
+}
+
+/* Set a specific top offset for the orange card on Images */
+body.images-page > div {
+  margin-top: 15px;
+}
+
+/* Ensure lilac space below the orange card on Images (desktop/tablet) */
+body.images-page > div {
+  margin-bottom: 200px;
+}
+
+/* Overlay/card that holds the typed text (orange card over lilac page) */
+body > div {
+  width: min(94vw, 1200px);
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  /* Solid pastel orange sub-background behind the text */
+  background: #FFCC99;
+  border: 1px solid rgba(255,140,0,0.18);
+  box-shadow: 0 25px 60px rgba(255,160,60,0.12), 0 0 40px rgba(255,200,120,0.06) inset;
+  /* Add extra top padding so content doesn't sit under the fixed nav */
+  padding: 24px 24px 28px 24px;
+  /* Bring card closer to the top; ensure it expands downward */
+  margin-top: 60px;
+  /* Ensure some lilac background is visible below the card */
+  margin-bottom: 200px;
+  border-radius: 8px;
+  color: var(--mint);
+  position: relative;
+  overflow: hidden;
+  transform-origin: 50% 0%;
+  opacity: 0;
+  animation: windowPop 600ms cubic-bezier(.2,.9,.3,1) 200ms forwards;
+}
+
+/* Slightly increase the Home page card offset by 5px */
+body.home-page > div {
+  margin-top: 65px;
+}
+
+/* Anchor Home page content to the top so card only expands downward */
+body.home-page {
+}
+
+
+/* Remove previous title-bar spacing; keep a small top padding */
+body > div > * {
+  margin-top: 0 !important;
+}
+/* Align content start similar to About page */
+body > div { padding-top: 24px; }
+
+/* Terminal text look */
+body h1, body p {
+  color: var(--mint);
+  font-family: inherit;
+  line-height: 1.55;
+  margin: 0 0 10px 0;
+}
+
+body h1 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--mint);
+  white-space: pre-wrap;
+  letter-spacing: 0.2px;
+  position: relative;
+}
+
+body p {
+  color: var(--mint);
+  font-size: 14px;
+}
+
+/* Blinking caret controlled by .typing class.
+   Restored to the original choppy caret (steps) per request. */
+.typing::after {
+  content: "▌";
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--mint);
+  opacity: 0.95;
+  animation: blink 1s steps(2, start) infinite;
+}
+
+/* ensure typed content preserves whitespace/newlines */
+.typed {
+  white-space: pre-wrap;
+}
+
+/* Globally hide any typed target until it has content */
+.type-target:empty {
+  display: none;
+}
+
+/* subtle typing/scanline effect over the card */
+body > div::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  top: 0;
+  width: 120%;
+  height: 100%;
+  pointer-events: none;
+  background-image: linear-gradient(transparent 0%, rgba(255,255,255,0.01) 50%, transparent 100%);
+  background-size: 100% 4px;
+  mix-blend-mode: overlay;
+  opacity: 0.09;
+}
+
+/* Animations */
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* Typewriter effect: reveals text step-by-step and keeps a blinking caret */
+.typewriter {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  /* Set --chars to the character count of the text for perfect steps */
+  --chars: 40;
+  /* typing speed: adjust duration to taste */
+  animation: typing 3s steps(var(--chars)) forwards;
+  position: relative;
+}
+.typewriter::after {
+  content: "▌";
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--mint);
+  opacity: 0.95;
+  animation: blink 1s steps(2, start) infinite;
+}
+@keyframes typing {
+  from { width: 0ch; }
+  to   { width: var(--chars); }
+}
+
+/* Staggered list typing: reveals items one by one */
+.type-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.type-list li {
+  opacity: 0;
+  transform: translateY(4px);
+  /* simulate typing by fade/slide; per-item delay below */
+  animation: revealItem 500ms ease-out forwards;
+}
+.type-list li::after {
+  content: "";
+}
+/* delays for first few items; extend as needed */
+.type-list li:nth-child(1) { animation-delay: 0.2s; }
+.type-list li:nth-child(2) { animation-delay: 0.8s; }
+.type-list li:nth-child(3) { animation-delay: 1.4s; }
+.type-list li:nth-child(4) { animation-delay: 2.0s; }
+.type-list li:nth-child(5) { animation-delay: 2.6s; }
+
+@keyframes revealItem {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes windowPop {
+  0% { transform: translateY(24px) scaleY(0.96); opacity: 0; filter: blur(6px); }
+  60% { transform: translateY(6px) scaleY(1.01); opacity: 1; filter: blur(0); }
+  100% { transform: translateY(0) scaleY(1); opacity: 1; }
+}
+
+/* Small responsive tweak */
+@media (max-width: 520px) {
+  body > div { padding: 18px; }
+  body h1 { font-size: 16px; }
+  body p { font-size: 13px; }
+}
+
+/* Navigation link classes (moved from inline styles) */
+.top-nav-link {
+  position: fixed;
+  left: 12px;
+  top: 12px;
+  color: var(--mint);
+  text-decoration: none;
+  font-family: monospace;
+  z-index: 1000;
+  padding: 6px 8px;
+  border-radius: 4px;
+}
+.top-nav-link:hover,
+.top-nav-link:focus {
+  text-decoration: underline;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(62,180,137,0.08);
+}
+
+/* Top nav container for multiple links */
+.top-nav {
+  position: fixed;
+  right: 12px;
+  top: 12px;
+  /* Ensure nav stays above the content card */
+  z-index: 2000;
+  display: flex;
+  gap: 16px;
+  font-family: monospace;
+}
+.top-nav a {
+  color: var(--mint); /* mint links by default */
+  text-decoration: none;
+  padding: 6px 8px;
+  border-radius: 4px;
+}
+.top-nav a.active {
+  text-decoration: underline;
+  color: #FFB774; /* active page is orange */
+}
+
+/* Site logo: fixed top-left on all pages */
+.site-logo {
+  position: fixed;
+  left: 12px;
+  top: 12px;
+  width: 81px; /* 25% smaller than 108px */
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  display: block;
+  z-index: 2100; /* above card, near top nav */
+  box-shadow: none;
+}
+
+/* Mobile-friendly adjustments */
+@media (max-width: 600px) {
+  body { margin-top: 16px; }
+  body.images-page { margin-top: 48px; }
+  /* Add space under the orange card on Images to reveal lilac */
+  body.images-page > div { margin-bottom: 400px; }
+  body > div { width: 96vw; padding: 24px 16px; }
+  .top-nav { left: 8px; top: 8px; gap: 10px; flex-wrap: wrap; }
+  .top-nav a { padding: 10px 12px; font-size: 14px; }
+  .card-nav { text-align: left; }
+}
+
+/* Ensure media scales on small screens */
+img, video { max-width: 100%; height: auto; }
+video { object-fit: contain; }
+
+.card-nav { text-align: right; margin-bottom: 10px; }
+.card-nav a { color: var(--mint); text-decoration: underline; font-family: monospace; }
+.back-link { color: var(--mint); text-decoration: none; font-family: monospace; }
+.back-link:hover, .back-link:focus { text-decoration: underline; }
+
+ 
+
+/* ensure typed content preserves whitespace/newlines */
+.typed {
+  white-space: pre-wrap;
+}
+
+/* Hide about page bullet items until they have typed content */
+#about-skills .type-target:empty {
+  display: none;
+}
+
+/* subtle typing/scanline effect */
+body > div::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  top: 0;
+  width: 120%;
+  height: 100%;
+  pointer-events: none;
+  background-image: linear-gradient(transparent 0%, rgba(255,255,255,0.01) 50%, transparent 100%);
+  background-size: 100% 4px;
+  mix-blend-mode: overlay;
+  opacity: 0.09;
+}
+
+/* Animations */
+@keyframes blink-smooth {
+  /* fade and tiny scale for a smooth, organic caret */
+  0%   { opacity: 1; transform: translateY(0) scaleY(1); }
+  45%  { opacity: 1; transform: translateY(0) scaleY(1); }
+  60%  { opacity: 0.12; transform: translateY(-1px) scaleY(0.95); }
+  100% { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+@keyframes windowPop {
+  0% { transform: translateY(24px) scaleY(0.96); opacity: 0; filter: blur(6px); }
+  60% { transform: translateY(-6px) scaleY(1.01); opacity: 1; filter: blur(0); }
+  100% { transform: translateY(0) scaleY(1); opacity: 1; }
+}
+
+/* Small responsive tweak */
+@media (max-width: 520px) {
+  body > div { padding: 18px; }
+  body h1 { font-size: 16px; }
+  body p { font-size: 13px; }
+}
+
+

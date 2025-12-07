@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Comments</title>
+  <link rel="stylesheet" href="mint.css">
+  <style>
+    .comment-list { margin-top: 16px; }
+    .comment-item { padding: 8px 12px; border-radius: 8px; background: #E6DAFF; margin-bottom: 10px; }
+    .comment-meta { font-family: monospace; color: #ffcc99; font-size: 12px; margin-bottom: 6px; }
+    .comment-text { color: #ffcc99; }
+    .comment-form label { display:block; margin:8px 0 4px; color: var(--mint); font-family: monospace; }
+    .comment-form input, .comment-form textarea { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.2); background: #E6DAFF; color: #ffcc99; }
+    .comment-form input::placeholder, .comment-form textarea::placeholder { color: #ffcc99; }
+    .comment-form button { margin-top: 10px; padding: 8px 12px; border-radius: 6px; border: none; background: var(--mint); color: #E6DAFF; font-weight: 600; cursor: pointer; }
+    .comment-form button:disabled { opacity: 0.6; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <img src="Logo.png" alt="Site Logo" class="site-logo" />
+  <!-- top-left navigation -->
+  <nav class="top-nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="images.html">Images</a>
+    <a href="contact.html">Contact</a>
+    <a href="comments.html" class="active">Comments</a>
+  </nav>
+  <div>
+    <nav class="card-nav">
+      <a href="index.html">Home</a> |
+      <a href="about.html">About</a> |
+      <a href="images.html">Images</a> |
+      <a href="contact.html">Contact</a>
+    </nav>
+    <h1 class="type-target" data-text="Viewer Comments">Viewer Comments</h1>
+    <p class="type-target" data-text="Share your thoughts below.">Share your thoughts below.</p>
+
+    <form id="comment-form" class="comment-form" aria-label="Add a comment">
+      <label for="name">Name (optional)</label>
+      <input id="name" name="name" type="text" placeholder="Your name">
+      <label for="comment">Comment</label>
+      <textarea id="comment" name="comment" rows="4" placeholder="Write your comment..." required></textarea>
+      <button type="submit">Post Comment</button>
+    </form>
+
+    <section class="comment-list" aria-label="Comments">
+      <h2 style="font-family:monospace;color:var(--mint);font-size:16px;">Recent Comments</h2>
+      <div id="comments"></div>
+    </section>
+  </div>
+  <script>
+  (function(){
+    // typing effect for header text
+    const targets = Array.from(document.querySelectorAll('.type-target'));
+    targets.forEach(el => { const t = el.getAttribute('data-text'); if (t !== null) el.textContent = ''; });
+    function setCaret(el){ targets.forEach(t => t.classList.remove('typing')); el.classList.add('typing'); }
+    let index = 0, charIndex = 0;
+    function typeNext(){
+      if (index >= targets.length) {
+        // keep caret on the last typed element
+        const last = targets[targets.length - 1];
+        if (last) { last.classList.add('typing'); }
+        return;
+      }
+      const el = targets[index]; const text = el.getAttribute('data-text') || ''; setCaret(el);
+      const tick = () => { if (charIndex < text.length) { el.textContent += text[charIndex++]; setTimeout(tick, 40);} else { el.classList.remove('typing'); index++; charIndex = 0; setTimeout(typeNext, 300);} };
+      tick();
+    }
+    window.addEventListener('load', () => setTimeout(typeNext, 400));
+
+    // simple localStorage-backed comments (no server)
+    const STORAGE_KEY = 'portfolio_comments_v1';
+    const DEVICE_KEY = 'portfolio_device_id_v1';
+        function getDeviceId(){
+          let id = localStorage.getItem(DEVICE_KEY);
+          if (!id){
+            // simple pseudo-UUID
+            id = 'dev-' + Math.random().toString(36).slice(2) + '-' + Date.now().toString(36);
+            localStorage.setItem(DEVICE_KEY, id);
+          }
+          return id;
+        }
+        const deviceId = getDeviceId();
+    const form = document.getElementById('comment-form');
+    const list = document.getElementById('comments');
+
+    function loadComments(){
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
+    }
+    function saveComments(items){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+    function render(){
+      const items = loadComments();
+      list.innerHTML = '';
+      if (!items.length){
+        const empty = document.createElement('p'); empty.textContent = 'No comments yet. Be the first!'; empty.style.color = 'var(--mint)'; empty.style.fontFamily = 'monospace'; list.appendChild(empty);
+        return;
+      }
+      items.slice().reverse().forEach(item => {
+        const wrap = document.createElement('div'); wrap.className = 'comment-item';
+        const meta = document.createElement('div'); meta.className = 'comment-meta'; meta.textContent = `${item.name || 'Anonymous'} • ${new Date(item.ts).toLocaleString()}`;
+        const text = document.createElement('div'); text.className = 'comment-text'; text.textContent = item.comment;
+        const actions = document.createElement('div'); actions.style.marginTop = '6px';
+        if (item.deviceId && item.deviceId === deviceId){
+          const del = document.createElement('button'); del.textContent = 'Delete'; del.style.padding = '6px 10px'; del.style.borderRadius = '6px'; del.style.border = 'none'; del.style.background = 'var(--mint)'; del.style.color = '#E6DAFF'; del.style.fontWeight = '600'; del.style.cursor = 'pointer';
+          del.addEventListener('click', () => {
+            const updated = loadComments().filter(x => x.ts !== item.ts);
+            saveComments(updated);
+            render();
+          });
+          actions.appendChild(del);
+        }
+        wrap.appendChild(meta); wrap.appendChild(text); list.appendChild(wrap);
+        wrap.appendChild(actions);
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = (document.getElementById('name').value || '').trim();
+      const comment = (document.getElementById('comment').value || '').trim();
+      if (!comment) return;
+      const items = loadComments();
+      items.push({ name, comment, ts: Date.now(), deviceId });
+      saveComments(items);
+      document.getElementById('comment').value = '';
+      render();
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact</title>
+  <link rel="stylesheet" href="mint.css">
+</head>
+<body>
+  <img src="Logo.png" alt="Site Logo" class="site-logo" />
+  <!-- top-left navigation -->
+  <nav class="top-nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="images.html">Images</a>
+    <a href="contact.html" class="active">Contact</a>
+    <a href="comments.html">Comments</a>
+  </nav>
+  <div>
+    <nav class="card-nav">
+      <a href="index.html">Home</a> |
+      <a href="about.html">About</a> |
+      <a href="images.html">Images</a>
+    </nav>
+    <h1 class="type-target" data-text="Contact">Contact</h1>
+    <p>
+      <span class="type-target" data-text="Email:"></span>
+      <a href="mailto:lennoxwilson111@gmail.com" class="type-target" data-text=" lennoxwilson111@gmail.com" style="color:var(--mint);text-decoration:underline;">lennoxwilson111@gmail.com</a>
+    </p>
+    <p>
+      <span class="type-target" data-text="LinkedIn:"></span>
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="type-target" data-text=" Edward Wilson" style="color:var(--mint);text-decoration:underline;">Edward Wilson</a>
+    </p>
+    <p>
+      <span class="type-target" data-text="Facebook:"></span>
+      <a href="https://www.facebook.com/lennox.wilson.443083" target="_blank" rel="noopener" class="type-target" data-text=" Lennox Wilson" style="color:var(--mint);text-decoration:underline;">Lennox Wilson</a>
+    </p>
+    <p>
+      <span class="type-target" data-text="Instagram:"></span>
+      <a href="https://www.instagram.com/lennoxw02/" target="_blank" rel="noopener" class="type-target" data-text=" lennoxw02" style="color:var(--mint);text-decoration:underline;">lennoxw02</a>
+    </p>
+  </div>
+  <script>
+  (function(){
+    const targets = Array.from(document.querySelectorAll('.type-target'));
+    targets.forEach(el => {
+      const original = el.getAttribute('data-text');
+      if (original !== null) {
+        if (el.tagName.toLowerCase() === 'p' && el.querySelector('a')) {
+          const a = el.querySelector('a');
+          a.textContent = '';
+        } else {
+          el.textContent = '';
+        }
+      }
+    });
+
+    function setCaret(el){
+      targets.forEach(t => t.classList.remove('typing'));
+      el.classList.add('typing');
+    }
+
+    let index = 0;
+    let charIndex = 0;
+
+    function typeNext(){
+      if (index >= targets.length) {
+        // keep caret on the last typed element
+        const last = targets[targets.length - 1];
+        if (last) { last.classList.add('typing'); }
+        return;
+      }
+      const el = targets[index];
+      const text = el.getAttribute('data-text') || '';
+      setCaret(el);
+      const tick = () => {
+        if (charIndex < text.length) {
+          if (el.tagName.toLowerCase() === 'p' && el.querySelector('a')) {
+            const a = el.querySelector('a');
+            a.textContent += text[charIndex];
+          } else {
+            el.textContent += text[charIndex];
+          }
+          charIndex++;
+          setTimeout(tick, 28);
+        } else {
+          el.classList.remove('typing');
+          index++;
+          charIndex = 0;
+          setTimeout(typeNext, 200);
+        }
+      };
+      tick();
+    }
+
+    window.addEventListener('load', () => {
+      setTimeout(typeNext, 250);
+    });
+
+  })();
+  </script>
+</body>
+</html>

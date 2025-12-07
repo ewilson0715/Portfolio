@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Images & Animations</title>
+  <link rel="stylesheet" href="mint.css">
+  <style>
+    /* Arrange by action rows: Idle, Jump/Run, Attack */
+    #gallery { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; align-items: start; visibility: hidden; }
+    .row-heading { grid-column: 1 / -1; margin: 8px 0; font-family: monospace; color: var(--mint); font-size: 16px; }
+    /* Hide empty typed targets until filled */
+    .type-target:empty { display: none; }
+    @media (max-width: 900px) { #gallery { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { #gallery { grid-template-columns: 1fr; } }
+    /* Neutral card styling to avoid extra orange/light overlays */
+    figure.video-card { border: none; border-radius: 8px; padding: 8px; background: transparent; display: none; opacity: 0; transform: translateY(8px); transition: opacity 700ms ease, transform 700ms ease; }
+    figure.video-card.ready { /* media loaded but not yet revealed */ display: none; opacity: 0; }
+    figure.video-card.shown { display: block; opacity: 1; transform: translateY(0); }
+    figure.video-card video, figure.video-card img { width: 100%; border-radius: 8px; display: block; background: transparent; aspect-ratio: 16/9; object-fit: contain; }
+    /* Ensure videos never overflow the orange card */
+    body > div { overflow: hidden; }
+    figure.video-card figcaption { color: var(--mint); font-family: monospace; margin-top: 8px; font-size: 14px; }
+  </style>
+</head>
+<body class="images-page">
+  <img src="Logo.png" alt="Site Logo" class="site-logo" />
+  <!-- top-left navigation -->
+  <nav class="top-nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="images.html" class="active">Images</a>
+    <a href="contact.html">Contact</a>
+    <a href="comments.html">Comments</a>
+  </nav>
+  <div>
+    <nav class="card-nav">
+      <a href="index.html">Home</a> |
+      <a href="about.html">About</a> |
+      <a href="contact.html">Contact</a>
+    </nav>
+    <!-- Z-pattern hero: left title, right CTA -->
+    <section aria-label="Gallery Overview" style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;">
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <h1 style="margin:0;font-family:monospace;color:#3bb78f;font-weight:700;">Gallery</h1>
+        <p style="margin:0;font-family:monospace;color:#3bb78f;">Blender images and animations</p>
+      </div>
+      <a href="#gallery" style="font-family:monospace;color:#3bb78f;text-decoration:underline;font-weight:700;">View Gallery ↓</a>
+    </section>
+    <h1 class="type-target" data-text="Blender Gallery">Blender Gallery</h1>
+    
+
+    <section style="margin-top:16px;">
+      <h2 class="type-target" data-text="Showcase" style="font-family:monospace;color:var(--mint);">Showcase</h2>
+      <div id="gallery">
+        <!-- Character images row -->
+        <h3 class="row-heading">Images</h3>
+        <figure class="video-card">
+          <img src="magna.png" alt="Magna character still image" style="width:100%;height:auto;object-fit:contain;aspect-ratio:16/9;" />
+          <figcaption>Magna</figcaption>
+        </figure>
+        <figure class="video-card">
+          <img src="Mic-e.png" alt="Mic-e character still image" style="width:100%;height:auto;object-fit:contain;aspect-ratio:16/9;" />
+          <figcaption>Mic-e</figcaption>
+        </figure>
+        <figure class="video-card">
+          <img src="mushy.png" alt="Mushy character still image" style="width:100%;height:auto;object-fit:contain;aspect-ratio:16/9;" />
+          <figcaption>Mushy</figcaption>
+        </figure>
+
+        <!-- Section header between still images and animations -->
+        <h2 class="row-heading" style="font-size:18px;">Animations</h2>
+
+        <!-- Idle row: Magna Idle | Mic-e Idle | Mushy Idle -->
+        <h3 class="row-heading">Idle</h3>
+        <figure class="video-card">
+          <video autoplay muted loop playsinline poster="images/placeholder2.jpg" aria-label="Magna idle animation video">
+            <source src="Magna_Idle.mp4" type="video/mp4">
+            <source src="Magna_Idle.webm" type="video/webm">
+            <source src="Magna_Idle.mkv" type="video/x-matroska">
+            Sorry, your browser can’t play the provided video formats.
+          </video>
+          <figcaption>Magna Idle</figcaption>
+        </figure>
+        <figure class="video-card">
+          <video autoplay muted loop playsinline poster="images/placeholder1.jpg" aria-label="Mic-e idle animation video">
+            <source src="Mic-e_Idle.mp4" type="video/mp4">
+            <source src="Mic-e_Idle.webm" type="video/webm">
+            <source src="Mic-e_Idle.mkv" type="video/x-matroska">
+            Sorry, your browser can’t play the provided video formats.
+          </video>
+          <figcaption>Mic-e Idle</figcaption>
+        </figure>
+        <figure class="video-card">
+          <video autoplay muted loop playsinline poster="images/placeholder3.jpg" aria-label="Mushy idle animation video">
+            <source src="Mushy_Idle.mp4" type="video/mp4">
+            <source src="Mushy_Idle.webm" type="video/webm">
+            <source src="Mushy_Idle.mkv" type="video/x-matroska">
+            Sorry, your browser can’t play the provided video formats.
+          </video>
+          <figcaption>Mushy Idle</figcaption>
+        </figure>
+
+        <!-- Jump/Run row: Magna Run | Mic-e Jump | Mushy Run -->
+        <h3 class="row-heading">Jump / Run</h3>
+        <figure class="video-card">
+          <video autoplay muted loop playsinline poster="images/placeholder2.jpg" aria-label="Magna run animation video">
+            <source src="Magna_Run.mp4" type="video/mp4">
+            <source src="Magna_Run.webm" type="video/webm">
+            <source src="Magna_Run.mkv" type="video/x-matroska">
+            Sorry, your browser can’t play the provided video formats.
+          </video>
+          <figcaption>Magna Run</figcaption>
+        </figure>
+        <figure class="video-card">
+          <video autoplay muted loop playsinline poster="images/placeholder2.jpg" aria-label="Mic-e jump animation video">
+            <source src="Mic-e_Jump.mp4" type="video/mp4">
+            <source src="Mic-e_Jump.webm" type="video/webm">
+            <source src="Mic-e_Jump.mkv" type="video/x-matroska">
+            Sorry, your browser can’t play the provided video formats.
+          </video>
+          <figcaption>Mic-e Jump</figcaption>
+        </figure>
+        <figure class="video-card">
+          <video autoplay muted loop playsinline poster="images/placeholder2.jpg" aria-label="Mushy run animation video">
+            <source src="Mushy_Run.mp4" type="video/mp4">
+            <source src="Mushy_Run.webm" type="video/webm">
+            <source src="Mushy_Run.mkv" type="video/x-matroska">
+            Sorry, your browser can’t play the provided video formats.
+          </video>
+          <figcaption>Mushy Run</figcaption>
+        </figure>
+
+        <!-- Attack row: Magna Attack | Mic-e Attack | Mushy Attack -->
+        <h3 class="row-heading">Attack</h3>
+        <figure class="video-card">
+          <video autoplay muted loop playsinline poster="images/placeholder1.jpg" aria-label="Magna attack animation video">
+            <source src="Magna_Attack.mp4" type="video/mp4">
+            <source src="Magna_Attack.webm" type="video/webm">
+            <source src="Magna_Attack.mkv" type="video/x-matroska">
+            Sorry, your browser can’t play the provided video formats.
+          </video>
+          <figcaption>Magna Attack</figcaption>
+        </figure>
+        <figure class="video-card">
+          <video autoplay muted loop playsinline poster="images/placeholder3.jpg" aria-label="Mic-e attack animation video">
+            <source src="Mic-e_Attack.mp4" type="video/mp4">
+            <source src="Mic-e_Attack.webm" type="video/webm">
+            <source src="Mic-e_Attack.mkv" type="video/x-matroska">
+            Sorry, your browser can’t play the provided video formats.
+          </video>
+          <figcaption>Mic-e Attack</figcaption>
+        </figure>
+        <figure class="video-card">
+          <video autoplay muted loop playsinline poster="images/placeholder3.jpg" aria-label="Mushy attack animation video">
+            <source src="Mushy_Attack.mp4" type="video/mp4">
+            <source src="Mushy_Attack.webm" type="video/webm">
+            <source src="Mushy_Attack.mkv" type="video/x-matroska">
+            Sorry, your browser can’t play the provided video formats.
+          </video>
+          <figcaption>Mushy Attack</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+  <script>
+  (function(){
+    const targets = Array.from(document.querySelectorAll('.type-target'));
+    targets.forEach(el => {
+      const original = el.getAttribute('data-text');
+      if (original !== null) {
+        el.textContent = '';
+      }
+    });
+
+    function setCaret(el){
+      targets.forEach(t => t.classList.remove('typing'));
+      el.classList.add('typing');
+    }
+
+    let index = 0;
+    let charIndex = 0;
+
+    function typeNext(){
+      if (index >= targets.length) {
+        // keep caret on the last typed element
+        const last = targets[targets.length - 1];
+        if (last) { last.classList.add('typing'); }
+        // reveal gallery only after typing finishes
+        const gal = document.getElementById('gallery');
+        if (gal) { gal.style.visibility = 'visible'; }
+        return;
+      }
+      const el = targets[index];
+      const text = el.getAttribute('data-text') || '';
+      setCaret(el);
+      const tick = () => {
+        if (charIndex < text.length) {
+          el.textContent += text[charIndex];
+          charIndex++;
+          setTimeout(tick, 28);
+        } else {
+          el.classList.remove('typing');
+          index++;
+          charIndex = 0;
+          setTimeout(typeNext, 200);
+        }
+      };
+      tick();
+    }
+
+    window.addEventListener('load', () => {
+      setTimeout(typeNext, 250);
+      // Mark images/videos loaded to reveal figures
+      // Mark figures as ready when their media has loaded
+      document.querySelectorAll('figure.video-card img').forEach(img => {
+        const parent = img.closest('figure.video-card');
+        if (!parent) return;
+        if (img.complete) {
+          // ensure a minimum delay so PNGs don't pop instantly
+          const src = (img.getAttribute('src') || '').toLowerCase();
+          const minDelay = src.includes('mushy.png') ? 100 : 300; // speed up Mushy readiness
+          setTimeout(() => parent.classList.add('ready'), minDelay);
+        } else {
+          img.addEventListener('load', () => parent.classList.add('ready'));
+          img.addEventListener('error', () => parent.classList.add('ready'));
+        }
+      });
+      document.querySelectorAll('figure.video-card video').forEach(video => {
+        const parent = video.closest('figure.video-card');
+        if (!parent) return;
+        if (video.readyState >= 2) {
+          parent.classList.add('ready');
+        } else {
+          video.addEventListener('loadeddata', () => parent.classList.add('ready'));
+          video.addEventListener('error', () => parent.classList.add('ready'));
+        }
+      });
+      // After typing finishes (gallery visibility is set above), reveal figures one-by-one
+      const gal = document.getElementById('gallery');
+      const revealSequence = () => {
+        if (!gal) return;
+        const figs = Array.from(gal.querySelectorAll('figure.video-card.ready'));
+        let i = 0;
+        const step = () => {
+          if (i >= figs.length) return;
+          const f = figs[i++];
+          f.classList.add('shown');
+          // Use slower delay for PNGs (img) and standard delay for videos
+          const isImage = !!f.querySelector('img');
+          let delay = isImage ? 900 : 700;
+          // Add extra spacing for Magna.png and Mic-e.png so they don't feel too close
+          if (isImage) {
+            const img = f.querySelector('img');
+            const src = (img && img.getAttribute('src') || '').toLowerCase();
+            if (src.includes('magna.png')) {
+              delay += 300; // keep Magna a bit slower
+            }
+            if (src.includes('mic-e.png')) {
+              delay -= 200; // speed up Mic-e to match Mushy tempo
+            }
+            // Speed up Mushy.png further to keep tempo in sync
+            if (src.includes('mushy.png')) {
+              delay = 600; // use a shorter delay for Mushy
+            }
+          }
+          setTimeout(step, delay);
+        };
+        step();
+      };
+      // Defer a bit to ensure 'ready' flags are set
+      setTimeout(revealSequence, 500);
+    });
+  })();
+  </script>
+</body>
+</html>

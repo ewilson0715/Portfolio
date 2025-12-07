@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>About Me</title>
+  <link rel="stylesheet" href="mint.css">
+</head>
+<body>
+  <img src="Logo.png" alt="Site Logo" class="site-logo" />
+  <!-- top-left navigation -->
+  <nav class="top-nav">
+    <a href="index.html">Home</a>
+    <a href="about.html" class="active">About</a>
+    <a href="images.html">Images</a>
+    <a href="contact.html">Contact</a>
+    <a href="comments.html">Comments</a>
+  </nav>
+  <div style="max-width:1000px;margin:40px auto;padding:24px;">
+    <nav class="card-nav" aria-label="Page links">
+      <a href="index.html">Home</a> |
+      <a href="images.html">Images</a> |
+      <a href="contact.html">Contact</a>
+    </nav>
+    <main style="background:transparent;padding:20px;border-radius:8px;">
+      <h1 class="type-target" style="font-family:monospace;color:var(--mint);" data-text="About Me">About Me</h1>
+
+      <section>
+        <h2 class="type-target" style="font-family:monospace;color:var(--mint);" data-text="Name">Name</h2>
+        <p id="about-name" class="type-target" contenteditable="true" style="color:var(--mint);" data-text="Edward (Lennox) Wilson">Edward (Lennox) Wilson</p>
+      </section>
+
+      <section>
+        <h2 class="type-target" style="font-family:monospace;color:var(--mint);" data-text="Skills">Skills</h2>
+        <ul id="about-skills" contenteditable="true" style="color:var(--mint);">
+          <li class="type-target" data-text="Python">Python</li>
+          <li class="type-target" data-text="JavaScript">JavaScript</li>
+          <li class="type-target" data-text="HTML & CSS">HTML &amp; CSS</li>
+        </ul>
+      </section>
+
+      
+
+      <p style="margin-top:18px;color:var(--mint);font-family:monospace;"></p>
+      <script>
+      (function(){
+        const targets = Array.from(document.querySelectorAll('.type-target'));
+        // Initialize all to empty text before typing
+        targets.forEach(el => {
+          const original = el.getAttribute('data-text');
+          if (original !== null) {
+            if (el.tagName.toLowerCase() === 'p' && el.querySelector('a')) {
+              // If paragraph contains a link, set its text empty but keep link
+              const a = el.querySelector('a');
+              a.textContent = '';
+            } else {
+              el.textContent = '';
+            }
+          }
+        });
+
+        let index = 0;
+        let charIndex = 0;
+
+        function setCaret(el){
+          // Use CSS caret from mint.css via .typing class (same as index.html)
+          targets.forEach(t => t.classList.remove('typing'));
+          el.classList.add('typing');
+        }
+
+        function typeNext(){
+          if (index >= targets.length) {
+            const last = targets[targets.length - 1];
+            if (last) { last.classList.add('typing'); }
+            return;
+          }
+          const el = targets[index];
+          const text = el.getAttribute('data-text') || '';
+          setCaret(el);
+
+          const tick = () => {
+            if (charIndex < text.length) {
+              const ch = text[charIndex];
+              if (el.tagName.toLowerCase() === 'p' && el.querySelector('a')) {
+                const a = el.querySelector('a');
+                a.textContent += ch;
+              } else {
+                el.textContent += ch;
+              }
+              charIndex++;
+              setTimeout(tick, 28); // typing speed per char
+            } else {
+              // done with this element, move to next
+              index++;
+              charIndex = 0;
+              el.classList.remove('typing');
+              setTimeout(typeNext, 200); // slight pause between lines
+            }
+          };
+          tick();
+        }
+
+        // Start typing when card animation finishes
+        window.addEventListener('load', () => {
+          setTimeout(typeNext, 250);
+        });
+      })();
+      </script>
+    </main>
+  </div>
+</body>
+</html>
